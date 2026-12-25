@@ -91,7 +91,7 @@ if ($CheckOnly) {
         Git = [bool](Get-Command git.exe -ErrorAction SilentlyContinue)
         Winget = [bool](Get-Command winget.exe -ErrorAction SilentlyContinue)
         Runtime = Get-LeiRuntime
-        Skills = @('lei', 'jj', 'lei-doctor', 'lei-update')
+        Skills = @('leiskill', 'jj')
         Repository = 'k9438324-hash/leiskill'
         SharedSkills = $leiTargets.SharedRoot
         NativeClients = @($leiTargets.NativeHosts | ForEach-Object { $_.Name })
@@ -113,7 +113,7 @@ $backupRoot = Join-Path $runtimeRoot ('backups\' + (Get-Date -Format 'yyyyMMdd-H
 $skillsRoot = $leiTargets.SharedRoot
 $backupHosts = @([pscustomobject]@{Name='shared';Root=$skillsRoot}) + @($leiTargets.NativeHosts)
 foreach ($hostEntry in $backupHosts) {
-    foreach ($skillName in @('lei', 'jj', 'lei-doctor', 'lei-update')) {
+    foreach ($skillName in @('leiskill', 'jj')) {
         $installed = Join-Path $hostEntry.Root $skillName
         if (Test-Path -LiteralPath $installed) {
             $hostBackup = Join-Path $backupRoot $hostEntry.Name
@@ -123,11 +123,11 @@ foreach ($hostEntry in $backupHosts) {
     }
 }
 if (Test-Path -LiteralPath $backupRoot) { Write-Host ('Skill backup: ' + $backupRoot) }
-$installArgs = @('-y','skills','add','k9438324-hash/leiskill','--skill','lei','jj','lei-doctor','lei-update','--agent') + @($leiTargets.CliAgents) + @('-g','-y')
+$installArgs = @('-y','skills','add','k9438324-hash/leiskill','--skill','leiskill','jj','--agent') + @($leiTargets.CliAgents) + @('-g','-y')
 & npx.cmd @installArgs
 if ($LASTEXITCODE -ne 0) { throw ('leiskill installation failed. Existing backups: ' + $backupRoot) }
 foreach ($hostEntry in $leiTargets.NativeHosts) {
-    foreach ($skillName in @('lei', 'jj', 'lei-doctor', 'lei-update')) {
+    foreach ($skillName in @('leiskill', 'jj')) {
         $clientTarget = Join-Path $hostEntry.Root $skillName
         if ($hostEntry.Name -eq 'claude-code' -and (Test-Path -LiteralPath $clientTarget)) { continue }
         Connect-LeiSkill (Join-Path $skillsRoot $skillName) $clientTarget
@@ -158,4 +158,4 @@ if (-not (Test-Path -LiteralPath $doctor)) { throw 'Installed jj doctor.py was n
 if ($LASTEXITCODE -ne 0) {
     throw 'Skills are installed, but environment checks failed above. Install and open Jianying Pro once. For custom locations, set JY_INSTALL_DIR and JY_USER_DATA, then retry. Existing drafts were not changed.'
 }
-Write-Host 'SUCCESS: leiskill is installed and environment checks passed. Reload skills or restart your AI client, then use /lei or /jj (or ask for the video editing assistant). Draft playback/export still need verification.' -ForegroundColor Green
+Write-Host 'SUCCESS: leiskill is installed and environment checks passed. Reload skills or restart your AI client, then use /leiskill or /jj.' -ForegroundColor Green

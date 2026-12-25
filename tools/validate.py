@@ -25,7 +25,7 @@ def validate(root: Path = ROOT) -> list[str]:
     catalog = json.loads((root / 'catalog.json').read_text(encoding='utf-8'))
     if not re.fullmatch(r'\d+\.\d+\.\d+', version) or catalog['version'] != version:
         errors.append('VERSION/catalog version mismatch')
-    snapshot = json.loads((root / 'skills/lei/references/catalog.json').read_text(encoding='utf-8'))
+    snapshot = json.loads((root / 'skills/leiskill/references/catalog.json').read_text(encoding='utf-8'))
     if snapshot != catalog:
         errors.append('installed catalog snapshot differs from canonical catalog')
     names = [row['name'] for row in catalog['skills']]

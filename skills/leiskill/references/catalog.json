@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "name": "leiskill",
+  "display_name": "leiskill：个人重建与极简创作 Skills",
+  "version": "1.0.0",
+  "repository": "k9438324-hash/leiskill",
+  "skills": [
+    {
+      "name": "leiskill",
+      "display_name": "清醒、天赋与人生设计",
+      "category": "growth",
+      "description": "leiskill 零依赖个人重建大纲与入口：串联苏格拉底式破内耗问诊、深度天赋挖掘与斯坦福人生设计，帮人看清真问题、挖出底层天赋并设计五年路径。用户输入 /leiskill、陷入内耗迷茫、想挖天赋或做人生设计时使用；不做临床心理治疗、玄学测算或一次性简历代写。",
+      "accepts": "情绪困惑、方向迷茫、自我探索请求或人生规划诉求",
+      "produces": "6项真问题诊断、《个人天赋使用说明书》或《个人人生设计蓝图》",
+      "excludes": "临床心理治疗与医学诊断、MBTI/玄学测算、替用户拍板重大决策"
+    },
+    {
+      "name": "jj",
+      "display_name": "视频与视觉生产工作台",
+      "category": "production",
+      "description": "/jj 一站式内容与视觉生产工作台：涵盖带时间码 SRT 审稿与 60fps 剪映草稿、新闻编辑风 3:4 口播制片、极简复古宋体封面与相纸卡片图文排版及环境诊断。用户输入 /jj、要剪视频、做口播成片、生成极简封面或排截屏卡片时使用；不做自动发布或覆盖原工程。",
+      "accepts": "带时间码 SRT、口播原片/录屏、原片截图、截屏图片或环境检查请求",
+      "produces": "独立 60fps 剪映草稿、新闻编辑风口播成片、3:4 极简封面或相纸卡片排版与检查结果",
+      "excludes": "跳过人工切点确认、覆盖原工程、擅自上传或发布到社交平台"
+    }
+  ],
+  "dependencies": [],
+  "bundled_components": [
+    {
+      "name": "srt-review",
+      "path": "skills/jj/scripts/review_srt.py",
+      "protocol": "leiskill-srt-review-v1",
+      "purpose": "核对用户提供的 SRT 与审稿提案，不作编辑判断或用户审批",
+      "requirements": "Python standard library"
+    }
+  ]
+}

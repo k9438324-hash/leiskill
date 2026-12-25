@@ -1,4 +1,4 @@
 interface:
-  display_name: "短视频剪辑"
-  short_description: "先审核原始时间码与确认切点，再生成独立可编辑的剪映草稿并检查结构"
-  default_prompt: "使用 $jj 处理当前视频剪辑任务，先依据已有材料和状态推进，保留确认与验证证据。"
+  display_name: "视频与视觉生产工作台"
+  short_description: "一站式内容生产工作台：SRT剪映粗剪、新闻编辑风口播制片、极简3:4封面与相纸卡片排版。"
+  default_prompt: "请使用 $jj 处理我的视频剪辑、口播制片、极简 3:4 封面或截屏卡片排版任务。"
