@@ -1,4 +1,4 @@
 interface:
-  display_name: "清醒、天赋与人生设计"
-  short_description: "零依赖三阶个人重建系统：苏格拉底破内耗问诊、深度天赋挖掘与斯坦福人生设计蓝图。"
-  default_prompt: "请使用 $leiskill 陪我从破内耗问诊、深度天赋挖掘或人生设计中选一个起点开始对话。"
+  display_name: "思考、天赋与人生设计"
+  short_description: "零依赖12模块个人系统：破内耗问诊、天赋挖掘、人生设计与9大深度思考决策框架。"
+  default_prompt: "请使用 $leiskill 帮我选择最合适的思考决策框架或个人重建模块并直接开始。"
